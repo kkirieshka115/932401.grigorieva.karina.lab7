@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команда отдела — Maison de Lys</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-department">
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="/" class="logo-small">MAISON DE LYS</a>
+            <nav class="top-links">
+                <a href="/">&larr; На главную</a>
+                <a href="/department.html">Вся команда</a>
+                <a id="rawApiLink" href="/api/employees" target="_blank">API JSON</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container dep-main">
+        <div class="dep-header">
+            <div>
+                <span id="depMeta" class="section-label">Загрузка отдела...</span>
+                <h1 id="depTitle" class="dep-heading">Сотрудники</h1>
+                <p id="depDesc" class="dep-description"></p>
+            </div>
+        </div>
+
+        <div id="alertBox" class="alert hidden"></div>
+
+        <section class="panel form-panel">
+            <div class="panel-head">
+                <h3 id="formHeading">Добавить сотрудника</h3>
+            </div>
+            <form id="employeeForm" class="crud-form">
+                <input type="hidden" id="editIdInput">
+                <div class="field">
+                    <label for="fullNameInput">ФИО сотрудника</label>
+                    <input type="text" id="fullNameInput" placeholder="Например: Романова Ева Александровна" required>
+                </div>
+                <div class="field">
+                    <label for="departmentSelect">Отдел</label>
+                    <select id="departmentSelect" required></select>
+                </div>
+                <div class="field">
+                    <label for="salaryInput">Зарплата, ₽</label>
+                    <input type="number" id="salaryInput" placeholder="130000" step="1000" required>
+                </div>
+                <div class="form-btns">
+                    <button type="submit" id="submitBtn" class="btn-white">Добавить</button>
+                    <button type="button" id="cancelBtn" class="btn-outline hidden">Отмена</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel list-panel">
+            <div class="list-header">
+                <span>Состав команды</span>
+                <span id="empCounter">0 чел.</span>
+            </div>
+            <div id="employeesList" class="emp-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Maison de Lys &bull; Цветочный дом</span>
+            <span>Григорьева Карина, гр. 932401</span>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>

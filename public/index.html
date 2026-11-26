@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison de Lys — Команда и отделы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-home">
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="/" class="logo-small">MAISON DE LYS</a>
+            <nav class="top-links">
+                <a href="#departments">Отделы</a>
+                <a href="/department.html">Вся команда</a>
+                <a href="/api/employees" target="_blank">API JSON</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <p class="hero-kicker">Цветочный дом &bull; Эстетика лилий</p>
+            <h1 class="hero-script">Maison de Lys</h1>
+            <a href="#departments" class="scroll-pill">Отделы &darr;</a>
+        </div>
+    </section>
+
+    <section id="departments" class="departments-section">
+        <div class="departments-bg"></div>
+        <div class="container departments-inner">
+            <div class="section-head">
+                <span class="section-label">Структура студии</span>
+                <h2>Выберите отдел</h2>
+            </div>
+
+            <div id="departmentsList" class="dep-stack"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Maison de Lys &bull; Цветочный дом</span>
+            <span>Григорьева Карина, гр. 932401</span>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
