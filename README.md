@@ -15,7 +15,7 @@
 * `package.json` — паспорт проекта: метаданные и список зависимостей (`express`, `sqlite3`).
 * `package-lock.json` — фиксирует точные версии установленных пакетов для воспроизводимой установки через `npm install`.
 * `.gitignore` — исключает служебные директории (`node_modules/`, `.vs/`) при загрузке проекта на GitHub.
-* `public/index.html` — главная страница студии [id19951222|*Maison] de Lys* с навигацией и выбором отделов.
+* `public/index.html` — главная страница студии *Maison de Lys* с навигацией и выбором отделов.
 * `public/department.html` — страница управления штатом отдела (или всей студии): форма добавления/редактирования сотрудника, список команды и ссылка на `API JSON`.
 * `public/app.js` — клиентский JavaScript: отправляет `GET`, `POST`, `PUT`, `DELETE` запросы через `fetch`, сопоставляет `department_id` с названиями отделов для отображения пользователю и выводит уведомления.
 * `public/style.css` — стили оформления интерфейса, шрифты, кнопки и адаптивная вёрстка.
@@ -31,6 +31,45 @@
 * `POST /api/employees` — добавление нового сотрудника (`201 Created`; `400 Bad Request`, если `salary < 0`).
 * `PUT /api/employees/:id` — обновление данных сотрудника.
 * `DELETE /api/employees/:id` — удаление сотрудника из базы данных.
+
+## Сценарий проверки
+Создание сотрудника в отдел `1`, попытка передать несуществующий `department_id: 999` и отрицательную зарплату, обновление и удаление записи:
+
+```text
+POST /api/employees {"full_name":"Романова Ева Александровна","department_id":1,"salary":135000}
+  -> 201 {"id":9,"full_name":"Романова Ева Александровна","department_id":1,"salary":135000}
+
+POST /api/employees {"full_name":"Тест Внешнего Ключа","department_id":999,"salary":90000}
+  -> 400 {"error":"Указанный отдел (department_id) не существует."}
+
+POST /api/employees {"full_name":"Иванов Иван","department_id":1,"salary":-5000}
+  -> 400 {"error":"Зарплата (salary) не может быть меньше 0."}
+
+PUT /api/employees/9 {"full_name":"Романова Ева Александровна","department_id":1,"salary":145000}
+  -> 200 {"id":9,"full_name":"Романова Ева Александровна","department_id":1,"salary":145000}
+
+DELETE /api/employees/9 -> 200 {"message":"Сотрудник успешно удалён","id":9}
+DELETE /api/employees/9 -> 404 {"error":"Сотрудник не найден"}
+```
+
+Пример ответа `GET /api/employees?department_id=1` (сортировка по убыванию зарплаты, без дублирования названия отдела):
+
+```json
+[
+  {
+    "id": 4,
+    "full_name": "Соловьёва Полина Игоревна",
+    "department_id": 1,
+    "salary": 150000
+  },
+  {
+    "id": 5,
+    "full_name": "Громов Никита Алексеевич",
+    "department_id": 1,
+    "salary": 120000
+  }
+]
+```
 
 ## Запуск проекта
 1. Установить зависимости: `npm install`
