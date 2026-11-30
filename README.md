@@ -1,6 +1,7 @@
-<img width="1920" height="992" alt="Команда отдела — Maison de Lys, группа Вкладки окна  — Яндекс Браузер 30 11 2026 12_14_30" src="https://github.com/user-attachments/assets/31995417-48d2-43f3-b7a3-d1f791311193" />
-<img width="1920" height="992" alt="Maison de Lys — Команда и отделы, группа Вкладки окна  — Яндекс Браузер 30 11 2026 12_13_50" src="https://github.com/user-attachments/assets/811e1113-fd1d-4964-8718-c4bbdf742216" />
 <img width="1920" height="986" alt="Maison de Lys — Команда и отделы, группа Вкладки окна  — Яндекс Браузер 30 11 2026 12_12_44" src="https://github.com/user-attachments/assets/0083b1ed-5141-47e1-8943-925a0945228a" />
+<img width="1920" height="992" alt="Maison de Lys — Команда и отделы, группа Вкладки окна  — Яндекс Браузер 30 11 2026 12_13_50" src="https://github.com/user-attachments/assets/811e1113-fd1d-4964-8718-c4bbdf742216" />
+<img width="1920" height="992" alt="Команда отдела — Maison de Lys, группа Вкладки окна  — Яндекс Браузер 30 11 2026 12_14_30" src="https://github.com/user-attachments/assets/31995417-48d2-43f3-b7a3-d1f791311193" />
+
 # Лабораторная работа №7. Реляционная база данных (SQLite) и CRUD в Express
 
 **Выполнила:** Григорьева Карина, группа 932401  
